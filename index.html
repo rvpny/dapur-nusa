@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dapur Nusa — Rasa Rumahan, Standar Restoran</title>
+  <meta name="description" content="Dapur Nusa: masakan Nusantara dengan bumbu segar dari pasar dan resep warisan tiga generasi. Buka Selasa–Minggu, 11.00–21.00.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --cream: #fbf5ea;
+      --paper: #fffdf8;
+      --ink: #2a1a10;
+      --muted: #7a6455;
+      --accent: #bc4a12;
+      --accent-dark: #8f3410;
+      --gold: #d99a2b;
+      --leaf: #5c6b3c;
+      --line: #e9d9c2;
+      --shadow: 0 24px 48px -24px rgba(80, 40, 10, .35);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    }
+    h1, h2, h3, .serif { font-family: "Fraunces", Georgia, serif; line-height: 1.15; font-weight: 600; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    section { scroll-margin-top: 96px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    ::selection { background: var(--gold); color: var(--ink); }
+
+    /* ---------- Navbar ---------- */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251, 245, 234, .9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.18rem;
+      font-family: "Fraunces", Georgia, serif;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: var(--accent); color: #fff8ec;
+      display: grid; place-items: center;
+      font-family: "Fraunces", Georgia, serif; font-size: 1.05rem; font-weight: 700;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18);
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-weight: 600; font-size: .92rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { display: inline-flex; }
+
+    .nav-toggle {
+      display: none; width: 42px; height: 42px; border: 1px solid var(--line);
+      background: var(--paper); border-radius: 12px; cursor: pointer;
+      place-items: center; color: var(--ink);
+    }
+    .nav-toggle svg { width: 20px; height: 20px; }
+    .nav-toggle .icon-close { display: none; }
+    .nav-toggle[aria-expanded="true"] .icon-open { display: none; }
+    .nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+    .nav-panel {
+      display: none; overflow: hidden;
+      border-top: 1px solid var(--line);
+      background: var(--cream);
+    }
+    .nav-panel a {
+      display: block; padding: 14px 24px; text-decoration: none;
+      color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--line);
+    }
+    .nav-panel a:last-child { border-bottom: 0; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px;
+      text-decoration: none; font-weight: 700; font-size: .94rem;
+      transition: transform .2s, background .2s, color .2s, border-color .2s, box-shadow .2s;
+      border: 1.5px solid transparent;
+    }
+    .btn svg { width: 16px; height: 16px; transition: transform .2s; }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn-primary { background: var(--accent); color: #fff8ec; box-shadow: 0 10px 20px -12px rgba(188, 74, 18, .8); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 9px 18px; font-size: .88rem; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px;
+      align-items: center; padding: 72px 0 56px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent); font-weight: 700; margin-bottom: 22px;
+      background: rgba(188, 74, 18, .08); border: 1px solid rgba(188, 74, 18, .2);
+      padding: 7px 14px; border-radius: 999px;
+    }
+    .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .hero h1 { font-size: clamp(2.4rem, 5.5vw, 3.9rem); margin-bottom: 20px; letter-spacing: -.01em; }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.06rem; max-width: 46ch; margin-bottom: 32px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+    .hero-meta { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: var(--muted); }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); position: relative; flex: none; }
+    .pulse::after {
+      content: ""; position: absolute; inset: -4px; border-radius: 50%;
+      border: 1px solid var(--leaf); animation: pulse 2.4s ease-out infinite;
+    }
+    @keyframes pulse { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
+
+    /* Plate illustration */
+    .plate-wrap { position: relative; justify-self: center; width: min(100%, 420px); }
+    .plate {
+      width: 100%; aspect-ratio: 1; border-radius: 50%;
+      background: var(--paper);
+      box-shadow: inset 0 0 0 14px #fff, inset 0 0 0 15px var(--line), var(--shadow);
+      display: grid; place-items: center;
+      animation: float 7s ease-in-out infinite;
+    }
+    .plate::before {
+      content: ""; width: 74%; aspect-ratio: 1; border-radius: 50%;
+      background:
+        radial-gradient(circle at 38% 38%, #f6e7bd 0 16%, transparent 17%),
+        radial-gradient(circle at 62% 40%, #8a4520 0 13%, transparent 14%),
+        radial-gradient(circle at 52% 58%, #a24a1c 0 15%, transparent 16%),
+        radial-gradient(circle at 38% 60%, #e9b44c 0 8%, transparent 9%),
+        radial-gradient(circle at 64% 60%, #5c6b3c 0 7%, transparent 8%),
+        radial-gradient(circle at 50% 50%, #f9edd4, #f0d9ae 72%);
+      box-shadow: inset 0 -10px 18px rgba(80, 40, 10, .15);
+    }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+    .chip {
+      position: absolute; display: inline-flex; align-items: center; gap: 6px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+      padding: 9px 13px; font-size: .8rem; font-weight: 600; color: var(--ink);
+      box-shadow: 0 12px 24px -14px rgba(80, 40, 10, .4);
+      animation: float 6s ease-in-out infinite;
+    }
+    .chip-1 { top: 6%; left: -4%; animation-delay: -2s; }
+    .chip-2 { bottom: 8%; right: -2%; animation-delay: -4s; }
+    .chip b { color: var(--accent); }
+    .spice {
+      position: absolute; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--gold); opacity: .6;
+    }
+    .spice-1 { top: 18%; right: 8%; }
+    .spice-2 { bottom: 20%; left: 6%; width: 7px; height: 7px; background: var(--accent); }
+    .spice-3 { top: 48%; left: -6%; width: 6px; height: 6px; background: var(--leaf); }
+
+    /* ---------- Marquee strip ---------- */
+    .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #f6ebd8; overflow: hidden; }
+    .strip-track {
+      display: flex; gap: 2.5rem; width: max-content; padding: 13px 0;
+      animation: marquee 30s linear infinite;
+      font-family: "Fraunces", Georgia, serif; font-size: .95rem; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--muted); white-space: nowrap;
+    }
+    .strip-track span::after { content: " ✦"; color: var(--accent); margin-left: 2.5rem; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- Sections ---------- */
+    .section { padding: clamp(64px, 8vw, 96px) 0; }
+    .section-head { text-align: center; max-width: 560px; margin: 0 auto 48px; }
+    .section-head .eyebrow { margin-bottom: 16px; }
+    .section-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 12px; }
+    .section-head p { color: var(--muted); }
+
+    /* ---------- Menu ---------- */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .dish {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+      padding: 26px 24px 22px; display: flex; flex-direction: column;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .dish:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: rgba(188, 74, 18, .35); }
+    .dish-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+    .dish-emoji {
+      width: 54px; height: 54px; border-radius: 16px; font-size: 1.7rem;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, #fdf1dc, #f6dfba);
+      box-shadow: inset 0 -3px 0 rgba(80, 40, 10, .06);
+    }
+    .dish-tag {
+      font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--leaf); background: rgba(92, 107, 60, .1); padding: 4px 10px; border-radius: 999px;
+    }
+    .dish h3 { font-size: 1.2rem; margin-bottom: 6px; }
+    .dish p { color: var(--muted); font-size: .9rem; margin-bottom: 18px; flex: 1; }
+    .dish-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px dashed var(--line); padding-top: 14px;
+    }
+    .price { color: var(--accent); font-weight: 700; font-size: .98rem; }
+    .dish-foot a { color: var(--muted); font-size: .82rem; font-weight: 600; text-decoration: none; }
+    .dish-foot a:hover { color: var(--accent); }
+
+    /* ---------- About ---------- */
+    .about {
+      background: #f5e9d6;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { text-align: center; padding: 8px 24px; border-left: 1px solid rgba(122, 100, 85, .2); }
+    .stat:first-child { border-left: 0; }
+    .stat b {
+      display: block; font-family: "Fraunces", Georgia, serif; font-weight: 600;
+      font-size: clamp(1.9rem, 4vw, 2.7rem); color: var(--accent); line-height: 1.2; margin-bottom: 4px;
+    }
+    .stat span { color: var(--muted); font-size: .9rem; }
+
+    /* ---------- CTA ---------- */
+    .cta-wrap { padding: 0 0 clamp(64px, 8vw, 96px); }
+    .cta {
+      position: relative; overflow: hidden; text-align: center;
+      padding: clamp(48px, 7vw, 72px) 24px;
+      background: linear-gradient(135deg, var(--accent), #6f2a0c);
+      color: #fff8ec; border-radius: 26px;
+      box-shadow: 0 30px 60px -30px rgba(143, 52, 16, .7);
+    }
+    .cta::before, .cta::after {
+      content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(255, 248, 236, .18);
+    }
+    .cta::before { width: 340px; height: 340px; top: -160px; right: -100px; }
+    .cta::after { width: 260px; height: 260px; bottom: -140px; left: -80px; background: rgba(255, 248, 236, .05); }
+    .cta h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 12px; position: relative; }
+    .cta p { opacity: .88; margin-bottom: 30px; max-width: 52ch; margin-left: auto; margin-right: auto; position: relative; }
+    .cta .btn { position: relative; }
+    .cta .btn-primary { background: #fff8ec; color: var(--accent-dark); box-shadow: none; }
+    .cta .btn-primary:hover { background: #fff; }
+    .cta-note { display: block; margin-top: 16px; font-size: .82rem; opacity: .75; position: relative; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); padding: 48px 0 28px; font-size: .9rem; color: var(--muted); }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; margin-bottom: 36px; }
+    .footer-grid h4 {
+      font-family: "Fraunces", Georgia, serif; color: var(--ink);
+      font-size: .95rem; margin-bottom: 10px; font-weight: 600;
+    }
+    .footer-grid p { max-width: 32ch; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--ink); font-weight: 700; font-family: "Fraunces", Georgia, serif; font-size: 1.1rem; }
+    .footer-brand .brand-mark { width: 32px; height: 32px; border-radius: 10px; font-size: .95rem; }
+    .footer-bottom {
+      border-top: 1px solid var(--line); padding-top: 20px;
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .82rem;
+    }
+
+    /* ---------- Reveal ---------- */
+    .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .js [data-reveal].in { opacity: 1; transform: none; }
+    .js .menu-grid .dish:nth-child(2) { transition-delay: .08s; }
+    .js .menu-grid .dish:nth-child(3) { transition-delay: .16s; }
+    .js .menu-grid .dish:nth-child(4) { transition-delay: .24s; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 48px 0; gap: 40px; }
+      .plate-wrap { order: -1; width: min(100%, 320px); }
+      .hero p { max-width: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-toggle { display: grid; }
+      .nav-panel.open { display: block; }
+      .stats { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+      .stat:nth-child(3) { border-left: 0; }
+    }
+    @media (max-width: 520px) {
+      .chip-1 { left: 0; }
+      .chip-2 { right: 0; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .stat { padding: 8px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#atas" aria-label="Dapur Nusa, kembali ke atas">
+      <span class="brand-mark" aria-hidden="true">dn</span>
+      Dapur<span>Nusa</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#reservasi">Kontak</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm nav-cta" href="#reservasi">Reservasi</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Buka menu navigasi">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="nav-panel" id="nav-panel">
+    <a href="#menu">Menu</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#reservasi">Reservasi</a>
+  </div>
+</header>
+
+<main id="atas">
+  <section class="wrap hero">
+    <div>
+      <span class="eyebrow">Masakan Nusantara · Sejak 2012</span>
+      <h1>Rasa rumahan, disajikan dengan <em>standar restoran.</em></h1>
+      <p>Bumbu segar dari pasar setiap pagi, resep warisan tiga generasi. Dari rendang yang sabar dimasak 8 jam sampai sambal yang dibuat sehari sekali.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#reservasi">
+          Pesan Meja
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#menu">Lihat Menu</a>
+      </div>
+      <div class="hero-meta">
+        <span class="pulse" aria-hidden="true"></span>
+        Buka hari ini · 11.00–21.00 · Bandung
+      </div>
+    </div>
+    <div class="plate-wrap" aria-hidden="true">
+      <div class="plate"></div>
+      <span class="chip chip-1">★ <b>4.9</b> · 1.2rb ulasan</span>
+      <span class="chip chip-2">🔥 Dimasak <b>8 jam</b></span>
+      <span class="spice spice-1"></span>
+      <span class="spice spice-2"></span>
+      <span class="spice spice-3"></span>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>Rendang</span><span>Sambal</span><span>Mie Kocok</span><span>Ayam Bakar</span><span>Es Dawet</span><span>Bumbu Segar</span>
+      <span>Rendang</span><span>Sambal</span><span>Mie Kocok</span><span>Ayam Bakar</span><span>Es Dawet</span><span>Bumbu Segar</span>
+    </div>
+  </div>
+
+  <section id="menu" class="wrap section">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Dari dapur kami</span>
+      <h2>Menu Andalan</h2>
+      <p>Dimasak per porsi, bukan dipanaskan ulang.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="dish" data-reveal>
+        <div class="dish-top">
+          <span class="dish-emoji" aria-hidden="true">🍛</span>
+          <span class="dish-tag">Andalan</span>
+        </div>
+        <h3>Rendang Sapi</h3>
+        <p>Sapi lokal, dimasak 8 jam dengan 12 rempah dalam kuali besi.</p>
+        <div class="dish-foot">
+          <span class="price">Rp 65.000</span>
+          <a href="#reservasi">Pesan →</a>
+        </div>
+      </article>
+      <article class="dish" data-reveal>
+        <div class="dish-top">
+          <span class="dish-emoji" aria-hidden="true">🍜</span>
+        </div>
+        <h3>Mie Kocok Bandung</h3>
+        <p>Kuah kaldu sapi bening, mie kuning kenyal, kikil empuk.</p>
+        <div class="dish-foot">
+          <span class="price">Rp 42.000</span>
+          <a href="#reservasi">Pesan →</a>
+        </div>
+      </article>
+      <article class="dish" data-reveal>
+        <div class="dish-top">
+          <span class="dish-emoji" aria-hidden="true">🍗</span>
+          <span class="dish-tag">Favorit</span>
+        </div>
+        <h3>Ayam Bakar Madu</h3>
+        <p>Ayam kampung, olesan madu hutan, dibakar arang kelapa.</p>
+        <div class="dish-foot">
+          <span class="price">Rp 48.000</span>
+          <a href="#reservasi">Pesan →</a>
+        </div>
+      </article>
+      <article class="dish" data-reveal>
+        <div class="dish-top">
+          <span class="dish-emoji" aria-hidden="true">🍧</span>
+        </div>
+        <h3>Es Dawet Ireng</h3>
+        <p>Cendol kenyal, santan segar, sirup gula jawa asli Purworejo.</p>
+        <div class="dish-foot">
+          <span class="price">Rp 22.000</span>
+          <a href="#reservasi">Pesan →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tentang" class="about">
+    <div class="wrap section">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Cerita kami</span>
+        <h2>Tentang Dapur Nusa</h2>
+        <p>Dapur kecil di pinggir kota, satu kuali besar, dan sabar.</p>
+      </div>
+      <div class="stats" data-reveal>
+        <div class="stat"><b>3</b><span>Generasi resep warisan</span></div>
+        <div class="stat"><b>12+</b><span>Tahun melayani</span></div>
+        <div class="stat"><b>100%</b><span>Bumbu segar dari pasar</span></div>
+        <div class="stat"><b>8 jam</b><span>Waktu masak rendang</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservasi" class="wrap cta-wrap section" style="padding-bottom: 0;">
+    <div class="cta" data-reveal>
+      <h2>Meja terbatas setiap malam.</h2>
+      <p>Reservasi via WhatsApp atau datang langsung. Kami buka 11.00–21.00, Selasa–Minggu.</p>
+      <a class="btn btn-primary" href="https://wa.me/6281234567890">
+        Reservasi via WhatsApp
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <span class="cta-note">Balasan rata-rata di bawah 5 menit · tanpa biaya reservasi</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><span class="brand-mark" aria-hidden="true">dn</span>Dapur Nusa</div>
+          <p>Masakan Nusantara dengan bumbu segar dan resep warisan. Dimasak per porsi, disajikan hangat.</p>
+        </div>
+        <div>
+          <h4>Alamat</h4>
+          <p>Jl. Rasa No. 12<br>Bandung, Jawa Barat 40115</p>
+        </div>
+        <div>
+          <h4>Jam Buka</h4>
+          <p>Selasa–Minggu<br>11.00–21.00<br>(+62) 812-3456-7890</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dapur Nusa. Semua hak dilindungi.</span>
+        <span>Dibuat dengan sabar, seperti rendang.</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const panel = document.getElementById('nav-panel');
+  if (toggle && panel) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      panel.classList.toggle('open', !open);
+    });
+    panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      panel.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  const items = document.querySelectorAll('[data-reveal]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
